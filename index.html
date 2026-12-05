@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário de inscrição – Programa Trilhas</title>
+
+  <!-- Fonte Poppins (Google Fonts), igual ao Style Guide do Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  GUIA PARA QUEM FAZ O CSS E O JAVASCRIPT
+  ----------------------------------------------------------------
+  Arquivos esperados na mesma pasta: style.css e script.js
+
+  Estrutura (classes para estilizar):
+    .pagina                 envolve tudo (duas colunas: form + painel azul)
+      .area-form            lado esquerdo, com o formulário (656px no Figma)
+        .cabecalho          título (h1) e texto de apoio
+        #form-inscricao     o <form>
+          .secao            fieldset "Informações do participante"
+            .campo          um campo = label + input + .erro   (repete 6x)
+          .termos-bloco     caixa de termos + mensagem de erro
+            .termos         checkbox + texto com links
+          .acoes            botões: .btn.btn--contorno (Cancelar)
+                                    .btn.btn--primario (Fazer inscrição)
+      .painel               lado direito (azul #2135A6, fixo ao rolar)
+        .painel__ilustracao e .painel__logo
+
+  Validação (JavaScript):
+    campo           id do campo   id da mensagem de erro
+    Nome            nome          erro-nome
+    Nascimento      nascimento    erro-nascimento
+    CPF             cpf           erro-cpf
+    Sexo            sexo          erro-sexo
+    E-mail          email         erro-email
+    Telefone        telefone      erro-telefone
+    Termos          termos        erro-termos
+
+  Os <p class="erro"> começam vazios. Para mostrar um erro, escreva o texto
+  neles (textContent) e coloque aria-invalid="true" no campo (use esse
+  atributo no CSS para a borda vermelha: input[aria-invalid="true"]).
+  O <form> tem "novalidate" para desligar as mensagens padrão do navegador.
+-->
+  <div class="pagina">
+
+    <!-- Lado esquerdo: formulário (é a parte que rola) -->
+    <main class="area-form">
+      <header class="cabecalho">
+        <h1>Formulário de inscrição</h1>
+        <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+      </header>
+
+      <!-- novalidate: desliga as mensagens padrão do navegador; as validações ficam no script.js -->
+      <form id="form-inscricao" novalidate>
+
+        <fieldset class="secao">
+          <legend>Informações do participante</legend>
+
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Maria Silva"
+                   autocomplete="name" required aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="nascimento">Data de nascimento</label>
+            <input type="text" id="nascimento" name="nascimento" placeholder="06/05/2000"
+                   inputmode="numeric" maxlength="10" autocomplete="bday" required aria-describedby="erro-nascimento">
+            <p class="erro" id="erro-nascimento" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" placeholder="123.456.789-00"
+                   inputmode="numeric" maxlength="14" autocomplete="off" required aria-describedby="erro-cpf">
+            <p class="erro" id="erro-cpf" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo" required aria-describedby="erro-sexo">
+              <option value="" selected disabled>Selecione</option>
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="outro">Outro</option>
+              <option value="nao-informar">Prefiro não informar</option>
+            </select>
+            <p class="erro" id="erro-sexo" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="maria.silva@email.com"
+                   autocomplete="email" required aria-describedby="erro-email">
+            <p class="erro" id="erro-email" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(98) 98888-8888"
+                   inputmode="tel" autocomplete="tel" required aria-describedby="erro-telefone">
+            <p class="erro" id="erro-telefone" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <div class="termos-bloco">
+          <div class="termos">
+            <input type="checkbox" id="termos" name="termos" required aria-describedby="erro-termos">
+            <label for="termos">Declaro que li e concordo com os
+              <a href="#">Termos e Condições</a> e com a
+              <a href="#">Política de Privacidade</a>.</label>
+          </div>
+          <p class="erro" id="erro-termos" role="alert"></p>
+        </div>
+
+        <!-- Os botões não precisam de ação (podem ser só visuais) -->
+        <div class="acoes">
+          <button type="button" class="btn btn--contorno" id="cancelar">Cancelar</button>
+          <button type="submit" class="btn btn--primario" id="inscrever">Fazer inscrição</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Lado direito: painel azul fixo com ilustração e logo -->
+    <aside class="painel">
+      <img class="painel__ilustracao" src="assets/ilustracao.png" width="500" height="500" alt="">
+      <img class="painel__logo" src="assets/logo-trilhas-inova.png" width="213" height="27" alt="Trilhas | Inova Maranhão">
+    </aside>
+
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
